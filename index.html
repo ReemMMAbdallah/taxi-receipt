@@ -1,0 +1,187 @@
+<html>
+<head>
+
+<title>Official Taxi Receipt</title>
+<style>
+/* ========== 1. Colors ========== */
+:root {
+  --blue: #5E748A;
+  --dark: #111827;
+  --paper: #F8F6F1;
+  --white: #FFFFFF;
+  --focus: #EAF0F5;
+}
+
+/* ========== 2. Base and page ========== */
+@page { size: A5 portrait; margin: 0; }
+* {
+  box-sizing: border-box; margin: 0; padding: 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body { font: 9pt Arial, Helvetica, sans-serif; color: var(--dark); background: var(--paper); }
+.page {
+  width: 148mm; height: 209.5mm; margin: auto; overflow: hidden;
+  display: flex; flex-direction: column; background: var(--paper);
+}
+
+/* ========== 3. Header ========== */
+header { position: relative; height: 34mm; background: var(--dark); color: var(--white); }
+.banner { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brand { position: absolute; left: 6mm; top: 5mm; }
+.brand h1 { font-size: 13pt; margin-top: 1mm; }
+.title { position: absolute; right: 6mm; top: 7mm; width: 52mm; text-align: right; }
+.title h2 { font-size: 13pt; margin-bottom: 6mm; }
+
+/* ========== 4. Body and fields ========== */
+main { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5mm 6mm; }
+.watermark { position: absolute; left: 12%; top: 36%; width: 76%; height: 55mm; opacity: .2; z-index: 2; pointer-events: none; }
+.field { display: flex; align-items: flex-end; gap: 2mm; min-height: 8mm; }
+.field b { white-space: nowrap; }
+.line { flex: 1; min-width: 0; min-height: 5mm; padding-left: 1mm; border-bottom: 1px dotted var(--dark); outline: 0; }
+.meta { display: grid; grid-template-columns: 1fr 1.2fr 1.1fr; gap: 2mm; }
+.box { background: var(--white); border: 1px solid var(--blue); padding: 1mm 2mm 2mm; }
+
+/* ========== 5. Table ========== */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { background: var(--blue); color: var(--white); padding: 2mm; text-align: left; }
+td { height: 11mm; padding: 2mm; border: 1px solid var(--blue); background: var(--white); outline: 0; }
+.total { width: 65mm; margin-left: auto; }
+
+/* ========== 6. Route and payment ========== */
+#route { font: inherit; color: inherit; background: transparent; border: 0; outline: 0; max-width: 100%; }
+#route-other { display: inline-block; min-width: 40mm; margin-left: 2mm; outline: 0; }
+#route-other[hidden] { display: none; }
+.payment label { margin-right: 3mm; white-space: nowrap; cursor: pointer; }
+.payment input {
+  appearance: none; -webkit-appearance: none;
+  width: 3mm; height: 3mm; margin-right: 1mm; border: 1px solid var(--dark); vertical-align: middle;
+}
+.payment input:checked { background: var(--blue); box-shadow: inset 0 0 0 .5mm var(--white); }
+
+/* ========== 7. Footer ========== */
+.bottom { display: grid; grid-template-columns: 34mm 1fr 1.2fr; gap: 3mm; align-items: end; text-align: center; }
+.qr { font-size: 7.5pt; }
+.qr img { display: block; width: 30mm; height: 30mm; margin: 1mm auto; background: var(--white); }
+
+/* ========== 8. Buttons and print ========== */
+[contenteditable]:focus { background: var(--focus); }
+.toolbar { display: flex; gap: 8px; justify-content: center; padding: 10px; }
+.toolbar button { font: bold 14px Arial; padding: 10px 18px; border: 0; border-radius: 6px; background: var(--blue); color: var(--white); }
+@media print {
+  .toolbar { display: none; }
+  [contenteditable]:focus { background: none; }
+  #route { appearance: none; -webkit-appearance: none; }
+  #route.is-other { display: none; }
+  #route-other { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== Header ===== -->
+  <header>
+    <svg class="banner" viewBox="0 0 148 34" preserveAspectRatio="none"><path d="M0 0H94C78 10 92 25 74 34H0Z" fill="#5E748A"/></svg>
+    <div class="brand">
+      <svg width="42mm" height="14mm" viewBox="0 0 42 14" fill="none" stroke="#fff">
+        <text x="0" y="12" font-family="Georgia,serif" font-size="13" fill="#fff" stroke="none" letter-spacing="-2">RA</text>
+        <path d="M17 11Q27 1 37 4" stroke-width=".6"/>
+        <path d="M36 2l5 1.5-5 2 1-2z" fill="#fff" stroke="none"/>
+      </svg>
+      <h1>REEM ALBALABEL</h1>
+      <div>Taxi for Rent</div>
+    </div>
+    <div class="title">
+      <h2>OFFICIAL<br>TAXI RECEIPT</h2>
+      <div class="field"><b>Receipt No.:</b><span class="line" contenteditable="true"></span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Background car -->
+    <svg class="watermark" viewBox="0 0 200 90" aria-hidden="true" fill="#5E748A">
+      <path d="M88 6h26v9H88zM8 55q2-12 24-15L55 20q4-4 12-4h68q8 0 14 6l20 19q22 3 24 16v13q0 4-5 4h-16a20 20 0 0 0-40 0H70a20 20 0 0 0-40 0H13q-5 0-5-5zM62 23 44 40h52V23zM104 23v17h58l-18-17z"/>
+      <circle cx="50" cy="74" r="14"/><circle cx="152" cy="74" r="14"/>
+    </svg>
+
+    <!-- ===== Day, date, vehicle ===== -->
+    <div class="meta">
+      <div class="box"><div class="field"><b>Day:</b><span class="line" contenteditable="true"></span></div></div>
+      <div class="box"><div class="field"><b>Date:</b><span class="line" contenteditable="true"></span></div></div>
+      <div class="box"><div class="field"><b>Vehicle No.: UA163AJ</b><span class="line"></span></div></div>
+    </div>
+
+    <!-- ===== Trip details ===== -->
+    <div class="box">
+      <div class="field"><b>Passenger / Organization:</b><span class="line" contenteditable="true"></span></div>
+      <div class="field">
+        <b>Route (From – To):</b>
+        <span class="line">
+          <select id="route">
+            <option>Kampala to Entebbe International Airport</option>
+            <option>Kampala to Kiryandongo</option>
+            <option value="other">Other</option>
+          </select>
+          <span id="route-other" contenteditable="true" hidden></span>
+        </span>
+      </div>
+      <div class="field"><b>Driver Name:</b><span class="line">Murtada Mohammed Abdullah</span></div>
+    </div>
+
+    <!-- ===== Amounts ===== -->
+    <div>
+      <table>
+        <tr><th style="width:42%">Description</th><th>Trip Time / Details</th><th style="width:27%">Amount (UGX)</th></tr>
+        <tr><td>Taxi / Ground Transportation Service</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      </table>
+      <div class="field total"><b>Total (UGX):</b><span class="line" contenteditable="true"></span></div>
+    </div>
+
+    <!-- ===== Payment ===== -->
+    <div class="payment">
+      <b>Payment Method:</b>
+      <label><input type="radio" name="pay">Cash</label>
+      <label><input type="radio" name="pay">Mobile Money</label>
+      <label><input type="radio" name="pay">Bank Transfer / Other</label>
+    </div>
+
+    <!-- ===== Contact, QR, signature ===== -->
+    <div class="bottom">
+      <div class="qr"><b>Tel: 0765936556</b><img src="data:image/png;base64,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" alt="Driver details QR code">Scan for Driver Details</div>
+      <div></div>
+      <b>Driver / Authorized Signature</b>
+    </div>
+  </main>
+</div>
+
+<div class="toolbar">
+  <button id="print">Print / Save as PDF</button>
+  <button id="reset">New receipt</button>
+</div>
+
+<script>
+const route = document.getElementById('route');
+const other = document.getElementById('route-other');
+
+// Show the writing space when "Other" is chosen
+function updateRoute() {
+  const isOther = route.value === 'other';
+  other.hidden = !isOther;
+  route.classList.toggle('is-other', isOther);
+  if (isOther) other.focus();
+}
+route.addEventListener('change', updateRoute);
+
+document.getElementById('print').addEventListener('click', () => window.print());
+
+// Clear everything the driver entered
+document.getElementById('reset').addEventListener('click', () => {
+  document.querySelectorAll('[contenteditable]').forEach(el => el.textContent = '');
+  document.querySelectorAll('input[name="pay"]').forEach(el => el.checked = false);
+  route.selectedIndex = 0;
+  updateRoute();
+});
+</script>
+</body>
+</html>
